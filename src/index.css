@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-obsidian-950 font-sans text-navy-100 antialiased;
+  }
+}
+
+@layer components {
+  .section-label {
+    @apply mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-widest text-amber-400;
+  }
+
+  /* Frosted glass surfaces used by cards, panels, and modals. */
+  .glass {
+    @apply border border-cyan-neon/15 bg-white/[0.04] shadow-elevated backdrop-blur-xl;
+  }
+
+  .glass-hover {
+    @apply transition-all duration-300 hover:border-cyan-neon/40 hover:shadow-glow-cyan;
+  }
+
+  /* Thin glowing edge along the top of glass panels. */
+  .glass-edge {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .glass-edge::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(34, 228, 255, 0.5),
+      rgba(245, 158, 11, 0.4),
+      transparent
+    );
+  }
+
+  /* Cursor-tracked sheen painted by TiltCard via --glare-x / --glare-y. */
+  .tilt-card {
+    position: relative;
+  }
+
+  .tilt-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+      circle at var(--glare-x, 50%) var(--glare-y, 50%),
+      rgba(34, 228, 255, 0.14),
+      transparent 55%
+    );
+    opacity: 0;
+    transition: opacity 300ms ease;
+    pointer-events: none;
+  }
+
+  .tilt-card:hover::after {
+    opacity: 1;
+  }
+}
+
+@layer utilities {
+  .text-glow-cyan {
+    text-shadow: 0 0 18px rgba(34, 228, 255, 0.55);
+  }
+
+  .text-glow-amber {
+    text-shadow: 0 0 18px rgba(245, 158, 11, 0.5);
+  }
+
+  /* Scroll-reveal: children fade up when Reveal toggles .reveal-shown. */
+  .reveal {
+    opacity: 0;
+    transform: translateY(var(--reveal-y, 32px));
+    transition:
+      opacity 700ms ease var(--reveal-delay, 0ms),
+      transform 700ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+  }
+
+  .reveal-shown {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+}
